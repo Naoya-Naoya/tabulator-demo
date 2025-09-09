@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabulator Demo</title>
+  <!-- Tabulator CSS & JSをCDNから読み込み -->
+  <link href="https://unpkg.com/tabulator-tables@5.6.2/dist/css/tabulator.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/tabulator-tables@5.6.2/dist/js/tabulator.min.js"></script>
+</head>
+<body>
+  <h2>Tabulator デモ表</h2>
+  <!-- 表を置く場所 -->
+  <div id="example-table"></div>
+
+  <script>
+    // サンプルデータ
+    const tabledata = [
+      {id:1, product:"パンA", quantity:10, price:200},
+      {id:2, product:"パンB", quantity:5, price:300},
+      {id:3, product:"パンC", quantity:8, price:150}
+    ];
+
+    // Tabulator初期化
+    var table = new Tabulator("#example-table", {
+      height:"300px",          // 表の高さ
+      layout:"fitColumns",     // 列を自動フィット
+      data:tabledata,          // 表示するデータ
+      columns:[                // 列の定義
+        {title:"ID", field:"id", width:60},
+        {title:"商品名", field:"product", editor:"input"},
+        {title:"数量", field:"quantity", editor:"number"},
+        {title:"価格", field:"price", editor:"number"},
+        {title:"合計", field:"total", mutator:function(value, data){
+          return (data.quantity || 0) * (data.price || 0);
+        }}
+      ]
+    });
+  </script>
+</body>
+</html>
